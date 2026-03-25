@@ -1,0 +1,94 @@
+﻿@model List<FuelStatusLK.ViewModels.StationStatusViewModel>
+
+@{
+    ViewData["Title"] = "Fuel Status";
+    var districts = ViewBag.Districts as List<string> ?? new List<string>();
+    var selectedDistrict = ViewBag.SelectedDistrict as string;
+    var selectedFuelType = ViewBag.SelectedFuelType;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Fuel Status LK</h2>
+    <a class="btn btn-primary" asp-controller="Reports" asp-action="Create">Submit Report</a>
+</div>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <select name="district" class="form-select">
+            <option value="">All Districts</option>
+            @foreach (var d in districts)
+            {
+                <option value="@d" selected="@(d == selectedDistrict)">@d</option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <select name="fuelType" class="form-select">
+            <option value="">All Fuel Types</option>
+            @foreach (var ft in Enum.GetValues(typeof(FuelStatusLK.Models.FuelType)))
+            {
+                <option value="@ft" selected="@(ft.Equals(selectedFuelType))">@ft</option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-secondary">Filter</button>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Station</th>
+            <th>District</th>
+            <th>Town</th>
+            <th>Fuel</th>
+            <th>Status</th>
+            <th>Queue</th>
+            <th>Last Updated</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <a asp-controller="Stations" asp-action="Details" asp-route-id="@item.StationId">
+                        @item.StationName
+                    </a>
+                </td>
+                <td>@item.District</td>
+                <td>@item.Town</td>
+                <td>@(item.FuelType?.ToString() ?? "No reports")</td>
+                <td>
+                    @if (item.Status == FuelStatusLK.Models.FuelStatus.Available)
+                    {
+                        <span class="badge bg-success">Available</span>
+                    }
+                    else if (item.Status == FuelStatusLK.Models.FuelStatus.Low)
+                    {
+                        <span class="badge bg-warning text-dark">Low</span>
+                    }
+                    else if (item.Status == FuelStatusLK.Models.FuelStatus.OutOfStock)
+                    {
+                        <span class="badge bg-danger">Out of Stock</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">No reports</span>
+                    }
+                </td>
+                <td>@(item.QueueLevel?.ToString() ?? "-")</td>
+                <td>
+                    @(item.LastUpdated?.ToLocalTime().ToString("yyyy-MM-dd hh:mm tt") ?? "-")
+                    @if (item.IsStale)
+                    {
+                        <div><small class="text-danger">Not recently updated</small></div>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

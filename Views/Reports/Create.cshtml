@@ -1,0 +1,47 @@
+@model FuelStatusLK.ViewModels.ReportCreateViewModel
+
+@{
+    ViewData["Title"] = "Submit Fuel Report";
+}
+
+<h2 class="mb-4">Submit Fuel Report</h2>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+    <div class="mb-3">
+        <label asp-for="StationId" class="form-label"></label>
+        <select asp-for="StationId" asp-items="Model.Stations" class="form-select">
+            <option value="">-- Select Station --</option>
+        </select>
+        <span asp-validation-for="StationId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FuelType" class="form-label"></label>
+        <select asp-for="FuelType" asp-items="Html.GetEnumSelectList<FuelStatusLK.Models.FuelType>()"
+                class="form-select"></select>
+        <span asp-validation-for="FuelType" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Status" class="form-label"></label>
+        <select asp-for="Status" asp-items="Html.GetEnumSelectList<FuelStatusLK.Models.FuelStatus>()"
+                class="form-select"></select>
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="QueueLevel" class="form-label"></label>
+        <select asp-for="QueueLevel" asp-items="Html.GetEnumSelectList<FuelStatusLK.Models.QueueLevel>()"
+                class="form-select"></select>
+        <span asp-validation-for="QueueLevel" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
