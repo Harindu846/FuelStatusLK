@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FuelStatusLK")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c91de0cfbd7b02ce3c06716d901068b1aaa1d6f0")]
 [assembly: System.Reflection.AssemblyProductAttribute("FuelStatusLK")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FuelStatusLK")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
