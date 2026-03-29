@@ -212,3 +212,4 @@ C:\Users\User\FuelStatusLK\bin\Debug\net10.0\runtimes\win-x64\native\e_sqlite3.d
 C:\Users\User\FuelStatusLK\bin\Debug\net10.0\runtimes\win-x86\native\e_sqlite3.dll
 C:\Users\User\FuelStatusLK\obj\Debug\net10.0\FuelStatusLK.csproj.AssemblyReference.cache
 C:\Users\User\FuelStatusLK\obj\Debug\net10.0\FuelStat.A9DD1430.Up2Date
+C:\Users\User\FuelStatusLK\obj\Debug\net10.0\FuelStatusLK.sourcelink.json

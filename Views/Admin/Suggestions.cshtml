@@ -1,0 +1,68 @@
+@model List<FuelStatusLK.Models.StationSuggestion>
+
+@{
+    ViewData["Title"] = "Station Suggestions";
+    var key = ViewBag.Key as string;
+}
+
+<h2 class="mb-4">Station Suggestions</h2>
+
+<p class="text-muted">
+    Admin view. Approving will add the station into the main Stations list.
+</p>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-secondary">No suggestions yet.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>District</th>
+                <th>Town</th>
+                <th>Submitted</th>
+                <th>Approved</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.Name</td>
+                    <td>@s.District</td>
+                    <td>@s.Town</td>
+                    <td>@s.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd hh:mm tt")</td>
+                    <td>
+                        @if (s.IsApproved)
+                        {
+                            <span class="badge bg-success">Yes</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">No</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!s.IsApproved)
+                        {
+                            <form asp-controller="Admin" asp-action="Approve" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@s.Id" />
+                                <input type="hidden" name="key" value="@key" />
+                                <button type="submit" class="btn btn-sm btn-primary">Approve</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

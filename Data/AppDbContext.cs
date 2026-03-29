@@ -12,5 +12,6 @@ namespace FuelStatusLK.Data
 
         public DbSet<Station> Stations => Set<Station>();
         public DbSet<Report> Reports => Set<Report>();
+        public DbSet<StationSuggestion> StationSuggestions => Set<StationSuggestion>();
     }
 }

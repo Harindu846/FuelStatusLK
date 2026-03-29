@@ -71,6 +71,38 @@ namespace FuelStatusLK.Migrations
                     b.ToTable("Stations");
                 });
 
+            modelBuilder.Entity("FuelStatusLK.Models.StationSuggestion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("District")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Town")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("StationSuggestions");
+                });
+
             modelBuilder.Entity("FuelStatusLK.Models.Report", b =>
                 {
                     b.HasOne("FuelStatusLK.Models.Station", "Station")
